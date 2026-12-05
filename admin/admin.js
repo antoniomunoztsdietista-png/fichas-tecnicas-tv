@@ -1,11 +1,9 @@
-import {compressMP4,OBJECTIVE_MB} from './comprimir.js';
 import {github,MAX_VIDEO_BYTES,MAX_VIDEO_MB} from './github.js';
 const $ = id => document.getElementById(id);
-$('video-limit').textContent='Sube un MP4 de hasta '+MAX_VIDEO_MB+' MB. El panel lo guardará con el nombre correcto.';
+$('video-limit').textContent='Sube un MP4 de hasta '+MAX_VIDEO_MB+' MB. GitHub optimizará automáticamente la copia para la TV.';
 const days = Object.entries({lunes:'Lunes',martes:'Martes',miercoles:'Miércoles',jueves:'Jueves',viernes:'Viernes',sabado:'Sábado',domingo:'Domingo'});
 const seasons = [['invierno','Invierno'],['verano','Verano']];
 const source = 'https://raw.githubusercontent.com/antoniomunoztsdietista-png/fichas-tecnicas-tv/main/';
-let compressedFile, compression;
 let client, config, season, week=1, day='lunes', meal, busy=false;
 const name = code => seasons.find(([item]) => item === code)?.[1] || code;
 const node = (tag,text) => {const e=document.createElement(tag);e.textContent=text;return e;};
@@ -47,12 +45,12 @@ function render(){
     const actions=node('div',''); actions.className='actions';
     const powerPoint=node('button','Descargar PowerPoint');
     powerPoint.onclick=()=>downloadFile(powerPoint,source+entry.pptx,'presentacion.pptx');
-    const movie=node('button','Descargar vídeo');
+    const movie=node('button','Descargar vídeo optimizado');
     movie.onclick=()=>downloadFile(movie,'../'+entry.mp4,'presentacion.mp4');
     const edit=node('button','Reemplazar vídeo');edit.disabled=!client||busy;
     edit.onclick=()=>{
       meal=value;
-      $('upload').reset();compressedFile=null;$('compress').disabled=false;$('upload-status').textContent='';
+      $('upload').reset();$('upload-status').textContent='';
       $('edit-heading').textContent=title+' · '+days.find(x=>x[0]===day)[1];
       $('dialog').showModal();
     };
@@ -67,7 +65,7 @@ async function write(action,status){
   try {
     await action();
     $('dialog').close();
-    show('Cambios guardados. GitHub publicará la actualización en la TV.');
+    show('Cambios guardados. La TV se actualizará cuando termine la publicación.');
     await refresh().catch(()=>{});
   } catch(error) {
     if(status) status.textContent=error.message;
@@ -83,51 +81,11 @@ $('activate').onclick=()=>{
   if(!confirm('¿Activar '+name(selected)+' en la televisión?'))return;
   write(()=>client.activate(selected));
 };
-$('cancel').onclick=()=>{
-  if(compression)compression.abort();
-  else $('dialog').close();
-};
-function clearCompressedFile(){
-  compressedFile=null;
-  $('upload-status').textContent='';
-}
-$('mp4').addEventListener('input',clearCompressedFile);
-$('mp4').addEventListener('change',clearCompressedFile);
-$('compress').onclick=async()=>{
-  if(busy||compression)return;
-  const source=$('mp4').files[0];
-  if(!source || !/\.mp4$/i.test(source.name)){$('upload-status').textContent='Selecciona un MP4.';return;}
-  if(source.size<OBJECTIVE_MB*1000*1000){
-    $('upload-status').textContent='Este MP4 ya está por debajo de 20 MB.';return;
-  }
-  compression=new AbortController();
-  const confirmButton=$('upload').querySelector('button[type=submit]');
-  $('mp4').disabled=$('compress').disabled=confirmButton.disabled=true;
-  $('cancel').textContent='Cancelar compresión';
-  $('upload-status').textContent='Preparando la compresión…';
-  let previous=-1;
-  try{
-    compressedFile=await compressMP4(source,fraction=>{
-      const percent=Math.floor(fraction*100);
-      if(percent!==previous){
-        previous=percent;
-        $('upload-status').textContent='Comprimiendo · '+percent+' %. Mantén esta pestaña visible.';
-      }
-    },compression.signal);
-    $('upload-status').textContent='Vídeo comprimido: '+(compressedFile.size/1000000).toFixed(1)+' MB. Pulsa Publicar cambios para enviarlo a la TV.';
-  }catch(error){$('upload-status').textContent=error.message;}
-  finally{
-    compression=null;
-    $('mp4').disabled=confirmButton.disabled=false;
-    $('compress').disabled=false;
-    $('cancel').textContent='Cancelar';
-  }
-};
-$('dialog').addEventListener('cancel',e=>{if(busy||compression)e.preventDefault();});
+$('cancel').onclick=()=>$('dialog').close();
+$('dialog').addEventListener('cancel',e=>{if(busy)e.preventDefault();});
 $('upload').onsubmit=event=>{
   event.preventDefault();
-  if(compression)return;
-  const file=compressedFile||$('mp4').files[0];
+  const file=$('mp4').files[0];
   if(!file || !/\.mp4$/i.test(file.name)){$('upload-status').textContent='Selecciona un vídeo MP4.';return;}
   if(file.size>MAX_VIDEO_BYTES){$('upload-status').textContent='El vídeo debe ocupar como máximo '+MAX_VIDEO_MB+' MB.';return;}
   $('upload-status').textContent='Subiendo vídeo…';

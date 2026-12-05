@@ -36,7 +36,7 @@ GitHub Pages gratuito requiere aquí un repositorio público. Los archivos del r
 
 ## Panel web de administración
 
-La página /admin/ muestra ambas temporadas, semanas y días. En cada toma puedes descargar el PowerPoint y el vídeo. El enlace de edición habilita reemplazar el vídeo y activar Invierno o Verano. El nuevo vídeo se guarda como presentacion.mp4. Después, GitHub Pages publica el cambio. El panel admite hasta 30 MB por vídeo. En un navegador compatible, Comprimir MP4 intenta generar una versión H.264 sin audio por debajo de 20 MB. La operación ocurre en el navegador y puede durar aproximadamente lo mismo que el vídeo. Solo se sube cuando pulsas Publicar cambios. El reproductor mantiene la misma dirección.
+La página /admin/ muestra ambas temporadas, semanas y días. En cada toma puedes descargar el PowerPoint y el vídeo. El enlace de edición habilita reemplazar el vídeo y activar Invierno o Verano. El nuevo vídeo se guarda como presentacion.mp4. Después, GitHub Pages publica el cambio. El panel admite hasta 30 MB por vídeo. La publicación prepara automáticamente una copia MP4 H.264 con faststart. Para archivos de 20 MB o más, busca reducir el tamaño con un nivel de calidad constante, que puede dar un resultado superior a 20 MB. Descargar vídeo optimizado descarga la copia que usa la TV. El archivo fuente permanece en Git y su historial. El reproductor mantiene la misma dirección.
 
 ### Habilitar la edición
 

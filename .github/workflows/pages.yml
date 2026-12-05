@@ -24,12 +24,16 @@ jobs:
       - name: Preparar la página
         run: |
           node --test
-          node scripts/versiones.mjs
           mkdir _site
           touch _site/.nojekyll
           cp -r admin _site/
-          cp index.html style.css calendario.js reproductor.js config.json versiones.json _site/
-          find presentaciones -type f -name '*.mp4' -exec cp --parents {} _site/ \;
+          cp index.html style.css calendario.js reproductor.js config.json _site/
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          python3 scripts/preparar-videos.py _site
+          (cd _site && node ../scripts/versiones.mjs)
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
