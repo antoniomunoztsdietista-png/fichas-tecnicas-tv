@@ -73,57 +73,16 @@ async function handle(request,env){
   if(!env.GITHUB_TOKEN||!env.PANEL_KEY)return response({error:'El servicio de publicación aún no está configurado.'},503);
   if(!matchKey(request.headers.get('X-Panel-Key'),env.PANEL_KEY))return response({error:'El enlace de edición no es válido.'},403);
   if(request.method==='GET'&&pathname==='/estado')return response((await snapshot(env)).config);
-  if(request.method!=='POST'||!['/temporada','/ficha','/retirar'].includes(pathname))return response({error:'Operación desconocida.'},404);
+  if(request.method!=='POST'||pathname!=='/ficha')return response({error:'Operación desconocida.'},404);
   const length=Number(request.headers.get('Content-Length'));
-  if(!Number.isSafeInteger(length)||length<=0||length>(pathname==='/ficha'?2*MAX+2097152:2048)){
+  if(!Number.isSafeInteger(length)||length<=0||length>(2*MAX+65536)){
     return response({error:'El tamaño de la solicitud supera el límite.'},413);
   }
   const {parent,config}=await snapshot(env);
-  if(pathname==='/temporada'){
-    const {season}=await request.json();
-    if(!SEASONS.has(season)||Object.keys(config.menus?.[season]||{}).length!==28) {
-      return response({error:'El menú no está disponible.'},400);
-    }
-    if(config.menuActivo===season)return response({ok:true});
-    config.menuActivo=season;
-    await save(env,parent,[{path:'config.json',mode:'100644',type:'blob',
-      content:JSON.stringify(config,null,2)+'\n'}],'Activar menú de '+season);
-    return response({ok:true});
-  }
-  if(pathname==='/retirar'){
-    const {season,take}=await request.json();
-    const prefix=paths(season,take);
-    if(!config.menus?.[season]?.[take])return response({error:'La toma no está configurada.'},400);
-    const lookup=await fetch(REPO+'/contents/'+prefix+'mp4?ref='+parent,{
-      headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+env.GITHUB_TOKEN,
-        'User-Agent':'fichas-tecnicas-tv'},redirect:'error'
-    });
-    if(lookup.status===404)return response({ok:true});
-    if(!lookup.ok)throw new HttpError(502,'No se pudo comprobar el vídeo.');
-    await lookup.body?.cancel();
-    await save(env,parent,[{path:prefix+'mp4',mode:'100644',type:'blob',sha:null}],
-      'Retirar vídeo '+season+' '+take);
-    return response({ok:true});
-  }
   const files=await request.formData();
   const season=files.get('season'),take=files.get('take');
   const prefix=paths(season,take);
   if(!config.menus?.[season]?.[take])return response({error:'La toma no está configurada.'},400);
-  const modelText=files.get('model');
-  let model;
-  if(modelText!==null){
-    if(typeof modelText!=='string'||modelText.length>1800000||!files.has('mp4')||!files.has('pptx')){
-      throw new HttpError(400,'El borrador no cumple los límites del editor.');
-    }
-    model=JSON.parse(modelText);
-    if(!Number.isInteger(model?.seconds)||model.seconds<5||model.seconds>60||
-      !Array.isArray(model.pages)||model.pages.length!==2||!model.pages.every(page=>
-        typeof page?.title==='string'&&page.title.length<=80&&typeof page.body==='string'&&page.body.length<=450&&
-        (page.image===null||(typeof page.image==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(page.image)&&
-          Number.isInteger(page.width)&&page.width>0&&page.width<=1000&&Number.isInteger(page.height)&&page.height>0&&page.height<=1000)))){
-      throw new HttpError(400,'Las páginas de la ficha no son válidas.');
-    }
-  }
   const entries=[];
   for(const ext of ['pptx','mp4']){
     if(!files.has(ext))continue;
@@ -132,18 +91,6 @@ async function handle(request,env){
     entries.push({path:prefix+ext,mode:'100644',type:'blob',sha:blob.sha});
   }
   if(!entries.length)return response({error:'Selecciona algún archivo.'},400);
-  if(model){
-    entries.push({path:prefix+'editor.json',mode:'100644',type:'blob',content:JSON.stringify(model)+'\n'});
-  }else if(files.has('pptx')){
-    const draft=await fetch(REPO+'/contents/'+prefix+'editor.json?ref='+parent,{
-      headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+env.GITHUB_TOKEN,
-        'User-Agent':'fichas-tecnicas-tv'},redirect:'error'
-    });
-    if(draft.ok){
-      await draft.body?.cancel();
-      entries.push({path:prefix+'editor.json',mode:'100644',type:'blob',sha:null});
-    }else if(draft.status!==404)throw new HttpError(502,'No se pudo comprobar el borrador anterior.');
-  }
   await save(env,parent,entries,'Actualizar ficha '+season+' '+take);
   return response({ok:true});
 }
