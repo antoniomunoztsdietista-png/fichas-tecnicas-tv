@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Administrar fichas de cocina</title>
   <link rel="stylesheet" href="admin.css">
   <script type="module" src="admin.js"></script>
@@ -43,7 +43,7 @@
       <h2 id="edit-heading">Reemplazar vídeo</h2>
       <p id="video-limit"></p>
       <label>Vídeo MP4 <input id="mp4" type="file" accept=".mp4,video/mp4"></label>
-      <div class="actions"><button id="cancel" type="button">Cancelar</button><button type="submit">Publicar cambios</button></div>
+      <div class="actions"><button id="cancel" type="button">Cancelar</button><button id="compress" type="button" disabled>Comprimir MP4</button><button type="submit">Publicar cambios</button></div>
       <p id="upload-status" role="status"></p>
     </form>
   </dialog>
