@@ -1,13 +1,9 @@
+import {github} from './github.js';
 const $ = id => document.getElementById(id);
 const days = Object.entries({lunes:'Lunes',martes:'Martes',miercoles:'Miércoles',jueves:'Jueves',viernes:'Viernes',sabado:'Sábado',domingo:'Domingo'});
 const seasons = [['invierno','Invierno'],['verano','Verano']];
 const source = 'https://raw.githubusercontent.com/antoniomunoztsdietista-png/fichas-tecnicas-tv/main/';
-const settings = new URLSearchParams(location.hash.slice(1));
-let endpoint = settings.get('servicio');
-let key = settings.get('enlace');
-let config, season, week = 1, day = 'lunes', meal, busy = false;
-if (!/^https:\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)+\.workers\.dev\/?$/i.test(endpoint || '') ||
-    !/^[a-f0-9]{32,128}$/i.test(key || '')) endpoint = null;
+let client, config, season, week=1, day='lunes', meal, busy=false;
 const name = code => seasons.find(([item]) => item === code)?.[1] || code;
 const node = (tag,text) => {const e=document.createElement(tag);e.textContent=text;return e;};
 
@@ -19,13 +15,8 @@ async function read(path, options) {
   }
   return response.json();
 }
-function request(path, options={}) {
-  return read(endpoint.replace(/\/$/,'')+path,{...options,headers:{
-    ...options.headers,'X-Panel-Key':key
-  }});
-}
 async function refresh(){
-  config = await (endpoint ? request('/estado') : read('../config.json'));
+  config = await (client ? client.config() : read('../config.json'));
   season ||= config.menuActivo;
   render();
 }
@@ -42,7 +33,7 @@ function takeKey(value){ return 'semana-'+week+'/'+day+'-'+value; }
 function render(){
   $('active').textContent='Temporada seleccionada para la TV: '+name(config.menuActivo);
   $('activate').textContent=season===config.menuActivo?'Temporada activa':'Activar '+name(season);
-  $('activate').disabled=!endpoint||busy||season===config.menuActivo;
+  $('activate').disabled=!client||busy||season===config.menuActivo;
   choices('seasons',seasons,season,value=>season=value);
   choices('weeks',[[1,'Primera semana'],[2,'Segunda semana']],week,value=>week=value);
   choices('days',days,day,value=>day=value);
@@ -55,7 +46,7 @@ function render(){
     powerPoint.onclick=()=>downloadFile(powerPoint,source+entry.pptx,'presentacion.pptx');
     const movie=node('button','Descargar vídeo');
     movie.onclick=()=>downloadFile(movie,'../'+entry.mp4,'presentacion.mp4');
-    const edit=node('button','Reemplazar vídeo');edit.disabled=!endpoint||busy;
+    const edit=node('button','Reemplazar vídeo');edit.disabled=!client||busy;
     edit.onclick=()=>{
       meal=value;
       $('upload').reset();$('upload-status').textContent='';
@@ -67,7 +58,7 @@ function render(){
 }
 function show(message){$('status').textContent=message;$('status').hidden=false;}
 async function write(action,status){
-  if(busy||!endpoint) return;
+  if(busy||!client) return;
   busy=true;render();
   for(const control of $('upload').querySelectorAll('button,input')) control.disabled=true;
   try {
@@ -87,28 +78,56 @@ async function write(action,status){
 $('activate').onclick=()=>{
   const selected=season;
   if(!confirm('¿Activar '+name(selected)+' en la televisión?'))return;
-  write(()=>request('/temporada',{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({season:selected})}));
+  write(()=>client.activate(selected));
 };
 $('cancel').onclick=()=>$('dialog').close();
 $('dialog').addEventListener('cancel',e=>{if(busy)e.preventDefault();});
 $('upload').onsubmit=event=>{
   event.preventDefault();
-  const data=new FormData();
-  data.set('season',season);data.set('take',takeKey(meal));
   const file=$('mp4').files[0];
   if(!file || !/\.mp4$/i.test(file.name)){$('upload-status').textContent='Selecciona un vídeo MP4.';return;}
   if(file.size>20*1024*1024){$('upload-status').textContent='El vídeo debe ocupar como máximo 20 MB.';return;}
-  data.set('mp4',file);
   $('upload-status').textContent='Subiendo vídeo…';
-  write(()=>request('/ficha',{method:'POST',body:data}),$('upload-status'));
+  write(()=>client.replace(season,takeKey(meal),file),$('upload-status'));
+};
+$('access').onsubmit=async event=>{
+  event.preventDefault();
+  if(busy)return;
+  const input=$('token');
+  let candidate;
+  busy=true;
+  const connect=$('access').querySelector('button');
+  connect.disabled=true;
+  try {
+    candidate=github(input.value.trim());
+    input.value='';
+    $('connection').textContent='Comprobando la clave…';
+    const username=await candidate.connect();
+    config=await candidate.config();
+    client=candidate;
+    season ||= config.menuActivo;
+    $('access').hidden=true;
+    $('disconnect').hidden=false;
+    $('connection').textContent='Conectado como '+username+'.';
+  }catch(error){
+    input.value='';
+    $('connection').textContent=error.message;
+  }finally{
+    busy=false;connect.disabled=false;
+    if(config)render();
+  }
+};
+$('disconnect').onclick=()=>{
+  if(busy)return;
+  client=null;
+  $('access').hidden=false;
+  $('disconnect').hidden=true;
+  $('connection').textContent='Introduce tu clave para editar.';
+  if(config)render();
 };
 refresh().then(()=>{
-  $('connection').textContent=endpoint?'Enlace de edición habilitado.':'Puedes descargar los archivos. Para reemplazar vídeos o cambiar la temporada, abre el enlace de edición.';
-}).catch(async error=>{
-  $('connection').textContent=error.message;
-  if(endpoint){endpoint=null;await refresh().catch(()=>{});}
-});
+  if(!client&&!busy)$('connection').textContent='Introduce tu clave para reemplazar vídeos o cambiar la temporada.';
+}).catch(error=>{if(!client&&!busy)$('connection').textContent=error.message;});
 
 async function downloadFile(button,url,filename){
   button.disabled=true;

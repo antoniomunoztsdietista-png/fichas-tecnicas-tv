@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://*.workers.dev https://raw.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Administrar fichas de cocina</title>
   <link rel="stylesheet" href="admin.css">
   <script type="module" src="admin.js"></script>
@@ -13,7 +13,19 @@
 <body>
   <header><div><h1>Fichas de cocina</h1><a href="../">Abrir reproductor TV</a></div></header>
   <main>
-    <p id="connection" role="status">Abriendo el gestor…</p>
+    <section aria-labelledby="access-heading">
+      <h2 id="access-heading">Acceso de edición</h2>
+      <form id="access">
+        <label for="token">Clave de GitHub</label>
+        <div class="actions">
+          <input id="token" type="password" placeholder="github_pat_…" autocomplete="off" spellcheck="false" required>
+          <button type="submit">Conectar</button>
+          <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Crear clave en GitHub</a>
+        </div>
+      </form>
+      <button id="disconnect" type="button" hidden>Desconectar</button>
+      <p id="connection" role="status">Abriendo el gestor…</p>
+    </section>
     <section aria-labelledby="menu-heading">
       <div class="section-header"><div><h2 id="menu-heading">Temporada</h2><p id="active"></p></div><button id="activate" type="button" disabled>Activar temporada</button></div>
       <div id="seasons" class="choices" aria-label="Temporadas"></div>

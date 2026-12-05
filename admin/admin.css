@@ -23,3 +23,6 @@ label input { display:block; margin-top:5px; max-width:100%; }
 #status, #connection { padding:9px 12px; background:#e6efe9; border-radius:8px; }
 @media(max-width:540px){ header > div, main { padding:15px; } section{padding:14px;} header > div{align-items:flex-start;} }
 
+
+#token { min-width:min(100%,260px); padding:8px; border:1px solid #aebfb4; border-radius:8px; font:inherit; }
+#access .actions { align-items:center; }

@@ -38,14 +38,9 @@ GitHub Pages gratuito requiere aquí un repositorio público. Los archivos del r
 
 La página /admin/ muestra ambas temporadas, semanas y días. En cada toma puedes descargar el PowerPoint y el vídeo. El enlace de edición habilita reemplazar el vídeo y activar Invierno o Verano. El nuevo vídeo se guarda como presentacion.mp4. Después, GitHub Pages publica el cambio. El panel admite hasta 20 MB por archivo. El reproductor mantiene la misma dirección.
 
-### Habilitar el enlace de edición
+### Habilitar la edición
 
-El propietario instala el código de worker/gestor.mjs como un Worker en Cloudflare y configura dos secretos del Worker:
-
-- GITHUB_TOKEN: token granular del propietario, limitado al repositorio fichas-tecnicas-tv y con Contents en lectura y escritura. El token se guarda únicamente en el Worker.
-- PANEL_KEY: valor aleatorio independiente de 32 a 128 caracteres hexadecimales en minúsculas.
-
-Comparte la URL del panel seguida del fragmento #servicio=URL_DEL_WORKER&enlace=VALOR_DE_PANEL_KEY. Usa la URL HTTPS workers.dev del Worker. Con ese enlace se puede editar sin iniciar sesión. Mantén el enlace dentro del equipo. Si se comparte por error, cambia PANEL_KEY y distribuye el enlace nuevo. El Worker admite únicamente reemplazar el MP4 y cambiar la temporada activa. La vista pública sin fragmento permite descargar los archivos publicados.
+En GitHub crea un token granular mediante Settings → Developer settings → Personal access tokens → Fine-grained tokens. Selecciona solo fichas-tecnicas-tv y da a Contents permiso de lectura y escritura. Introduce el token en el panel /admin/. La clave se conserva en memoria mientras está abierta la página, y sale del panel al desconectar o recargar. Las peticiones de edición van directamente a api.github.com. Si el token expira, genera uno nuevo.
 
 ## Cambiar entre Invierno y Verano
 
