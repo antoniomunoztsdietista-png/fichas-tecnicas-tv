@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://*.workers.dev; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://*.workers.dev; media-src 'self' blob:; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Administrar fichas de cocina</title>
   <link rel="stylesheet" href="admin.css">
-  <script defer src="admin.js"></script>
+  <script type="module" src="admin.js"></script>
 </head>
 <body>
   <header><div><h1>Fichas de cocina</h1><a href="../">Abrir reproductor TV</a></div></header>
@@ -34,6 +34,22 @@
       <label>PowerPoint <input id="pptx" type="file" accept=".pptx"></label>
       <div class="actions"><button id="cancel" type="button">Cancelar</button><button type="submit">Publicar cambios</button></div>
       <p id="upload-status" role="status"></p>
+    </form>
+  </dialog>
+  <dialog id="editor">
+    <form id="edit-form">
+      <h2 id="editor-heading">Editar ficha</h2>
+      <p>Editor de dos páginas con texto y fotos. Crea una ficha nueva con el diseño del panel.</p>
+      <label>Segundos por página <input id="seconds" type="number" min="5" max="60" value="60" required></label>
+      <div id="pages"></div>
+      <div class="actions">
+        <button id="close-editor" type="button">Cerrar</button>
+        <button id="save-draft" type="button">Guardar borrador</button>
+        <button id="download-pptx" type="button">Descargar PowerPoint</button>
+        <button id="download-video" type="button">Descargar MP4</button>
+        <button id="publish-editor" type="submit">Guardar y publicar</button>
+      </div>
+      <p id="editor-note" role="status"></p>
     </form>
   </dialog>
 </body>

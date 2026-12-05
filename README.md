@@ -36,7 +36,7 @@ GitHub Pages gratuito requiere aquí un repositorio público. Los archivos del r
 
 ## Panel web de administración
 
-La página /admin/ muestra ambas temporadas, semanas, días, PowerPoint y vista previa del MP4. Con el enlace de edición se puede reemplazar el vídeo, el PowerPoint o ambos en un único commit, y activar Invierno o Verano. Después, GitHub Pages publica el cambio. El panel admite hasta 20 MB por archivo. El reproductor mantiene la misma dirección.
+La página /admin/ muestra ambas temporadas, semanas, días, PowerPoint y vista previa del MP4. El editor permite preparar dos páginas con texto, fotos y tiempo por página. Se pueden guardar borradores en el navegador o descargar el PPTX y el MP4. Con el enlace de edición se puede publicar una ficha, sustituir el vídeo o el PowerPoint, retirar un vídeo y activar Invierno o Verano. Después, GitHub Pages publica el cambio. El panel admite hasta 20 MB por archivo. El reproductor mantiene la misma dirección.
 
 ### Habilitar el enlace de edición
 
@@ -45,7 +45,7 @@ El propietario instala el código de worker/gestor.mjs como un Worker en Cloudfl
 - GITHUB_TOKEN: token granular del propietario, limitado al repositorio fichas-tecnicas-tv y con Contents en lectura y escritura. El token se guarda únicamente en el Worker.
 - PANEL_KEY: valor aleatorio independiente de 32 a 128 caracteres hexadecimales en minúsculas.
 
-Comparte la URL del panel seguida del fragmento #servicio=URL_DEL_WORKER&enlace=VALOR_DE_PANEL_KEY. Usa la URL HTTPS workers.dev del Worker. Con ese enlace se puede editar sin iniciar sesión. Mantén el enlace dentro del equipo. Si se comparte por error, cambia PANEL_KEY y distribuye el enlace nuevo. El Worker solo admite actualizar fichas o seleccionar la temporada. La vista pública sin fragmento muestra el contenido publicado y mantiene deshabilitados los botones de edición.
+Comparte la URL del panel seguida del fragmento #servicio=URL_DEL_WORKER&enlace=VALOR_DE_PANEL_KEY. Usa la URL HTTPS workers.dev del Worker. Con ese enlace se puede editar sin iniciar sesión. Mantén el enlace dentro del equipo. Si se comparte por error, cambia PANEL_KEY y distribuye el enlace nuevo. El Worker solo admite actualizar fichas o seleccionar la temporada. La vista pública sin fragmento permite crear y descargar fichas. Para cambiar el contenido publicado hace falta el enlace de edición. Generar el MP4 requiere un navegador con MediaRecorder para MP4 y mantener la pestaña abierta durante la grabación. El editor crea fichas sencillas nuevas y puede reabrir las que se hayan publicado desde el propio panel. Los PowerPoint externos se pueden descargar y sustituir.
 
 ## Cambiar entre Invierno y Verano
 
