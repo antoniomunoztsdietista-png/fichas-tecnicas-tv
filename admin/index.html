@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://*.workers.dev; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Administrar fichas de cocina</title>
+  <link rel="stylesheet" href="admin.css">
+  <script defer src="admin.js"></script>
+</head>
+<body>
+  <header><div><h1>Fichas de cocina</h1><a href="../">Abrir reproductor TV</a></div></header>
+  <main>
+    <p id="connection" role="status">Abriendo el gestor…</p>
+    <section aria-labelledby="menu-heading">
+      <div class="section-header"><div><h2 id="menu-heading">Temporada</h2><p id="active"></p></div><button id="activate" type="button" disabled></button></div>
+      <div id="seasons" class="choices" aria-label="Temporadas"></div>
+      <div id="weeks" class="choices" aria-label="Semanas"></div>
+      <div id="days" class="choices" aria-label="Días"></div>
+    </section>
+    <section aria-labelledby="files-heading">
+      <h2 id="files-heading">Fichas del día</h2>
+      <div id="takes" class="takes"></div>
+    </section>
+    <p id="status" role="status" hidden></p>
+  </main>
+  <dialog id="dialog">
+    <form method="dialog" id="upload">
+      <h2 id="edit-heading">Reemplazar ficha</h2>
+      <p>Selecciona los archivos que quieres actualizar. Máximo 20 MB por archivo.</p>
+      <label>Vídeo MP4 <input id="mp4" type="file" accept=".mp4,video/mp4"></label>
+      <label>PowerPoint <input id="pptx" type="file" accept=".pptx"></label>
+      <div class="actions"><button id="cancel" type="button">Cancelar</button><button type="submit">Publicar cambios</button></div>
+      <p id="upload-status" role="status"></p>
+    </form>
+  </dialog>
+</body>
+</html>
