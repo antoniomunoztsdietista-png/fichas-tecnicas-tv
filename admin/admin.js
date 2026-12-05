@@ -1,5 +1,6 @@
-import {github} from './github.js';
+import {github,MAX_VIDEO_BYTES,MAX_VIDEO_MB} from './github.js';
 const $ = id => document.getElementById(id);
+$('video-limit').textContent='Sube un MP4 de hasta '+MAX_VIDEO_MB+' MB. El panel lo guardará con el nombre correcto.';
 const days = Object.entries({lunes:'Lunes',martes:'Martes',miercoles:'Miércoles',jueves:'Jueves',viernes:'Viernes',sabado:'Sábado',domingo:'Domingo'});
 const seasons = [['invierno','Invierno'],['verano','Verano']];
 const source = 'https://raw.githubusercontent.com/antoniomunoztsdietista-png/fichas-tecnicas-tv/main/';
@@ -86,7 +87,7 @@ $('upload').onsubmit=event=>{
   event.preventDefault();
   const file=$('mp4').files[0];
   if(!file || !/\.mp4$/i.test(file.name)){$('upload-status').textContent='Selecciona un vídeo MP4.';return;}
-  if(file.size>20*1024*1024){$('upload-status').textContent='El vídeo debe ocupar como máximo 20 MB.';return;}
+  if(file.size>MAX_VIDEO_BYTES){$('upload-status').textContent='El vídeo debe ocupar como máximo '+MAX_VIDEO_MB+' MB.';return;}
   $('upload-status').textContent='Subiendo vídeo…';
   write(()=>client.replace(season,takeKey(meal),file),$('upload-status'));
 };

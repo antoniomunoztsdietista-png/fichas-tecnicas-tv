@@ -1,6 +1,7 @@
 const root='https://api.github.com';
 const repo='/repos/antoniomunoztsdietista-png/fichas-tecnicas-tv';
-const limit=20*1024*1024;
+export const MAX_VIDEO_MB=30;
+export const MAX_VIDEO_BYTES=MAX_VIDEO_MB*1024*1024;
 const seasonValid=season=>season==='invierno'||season==='verano';
 const toBase64=bytes=>{
   if(typeof bytes.toBase64==='function')return bytes.toBase64();
@@ -53,7 +54,7 @@ export function github(token){
     async replace(season,take,file){
       const match=/^semana-([12])\/(lunes|martes|miercoles|jueves|viernes|sabado|domingo)-(comida|cena)$/.exec(take);
       if(!seasonValid(season)||!match)throw new Error('La toma no es válida.');
-      if(!file?.size||file.size>limit||!/\.mp4$/i.test(file.name))throw new Error('Selecciona un MP4 válido de hasta 20 MB.');
+      if(!file?.size||file.size>MAX_VIDEO_BYTES||!/\.mp4$/i.test(file.name))throw new Error('Selecciona un MP4 válido de hasta '+MAX_VIDEO_MB+' MB.');
       const bytes=new Uint8Array(await file.arrayBuffer());
       if(bytes[4]!==102||bytes[5]!==116||bytes[6]!==121||bytes[7]!==112)throw new Error('El archivo no contiene un vídeo MP4 válido.');
       const [,week,day,meal]=match;

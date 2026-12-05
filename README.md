@@ -36,7 +36,7 @@ GitHub Pages gratuito requiere aquí un repositorio público. Los archivos del r
 
 ## Panel web de administración
 
-La página /admin/ muestra ambas temporadas, semanas y días. En cada toma puedes descargar el PowerPoint y el vídeo. El enlace de edición habilita reemplazar el vídeo y activar Invierno o Verano. El nuevo vídeo se guarda como presentacion.mp4. Después, GitHub Pages publica el cambio. El panel admite hasta 20 MB por archivo. El reproductor mantiene la misma dirección.
+La página /admin/ muestra ambas temporadas, semanas y días. En cada toma puedes descargar el PowerPoint y el vídeo. El enlace de edición habilita reemplazar el vídeo y activar Invierno o Verano. El nuevo vídeo se guarda como presentacion.mp4. Después, GitHub Pages publica el cambio. El panel admite hasta 30 MB por vídeo. El reproductor mantiene la misma dirección.
 
 ### Habilitar la edición
 
