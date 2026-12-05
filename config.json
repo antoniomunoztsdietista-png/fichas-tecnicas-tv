@@ -8,116 +8,116 @@
   "comprobarActualizacionesSegundos": 60,
   "presentaciones": {
     "semana-1/lunes-comida": {
-      "pptx": "presentaciones/semana-1/lunes-comida/presentacion.pptx",
-      "mp4": "presentaciones/semana-1/lunes-comida/presentacion.mp4"
+      "pptx": "presentaciones/primera-semana/lunes/comida/presentacion.pptx",
+      "mp4": "presentaciones/primera-semana/lunes/comida/presentacion.mp4"
     },
     "semana-1/lunes-cena": {
-      "pptx": "presentaciones/semana-1/lunes-cena/presentacion.pptx",
-      "mp4": "presentaciones/semana-1/lunes-cena/presentacion.mp4"
+      "pptx": "presentaciones/primera-semana/lunes/cena/presentacion.pptx",
+      "mp4": "presentaciones/primera-semana/lunes/cena/presentacion.mp4"
     },
     "semana-1/martes-comida": {
-      "pptx": "presentaciones/semana-1/martes-comida/presentacion.pptx",
-      "mp4": "presentaciones/semana-1/martes-comida/presentacion.mp4"
+      "pptx": "presentaciones/primera-semana/martes/comida/presentacion.pptx",
+      "mp4": "presentaciones/primera-semana/martes/comida/presentacion.mp4"
     },
     "semana-1/martes-cena": {
-      "pptx": "presentaciones/semana-1/martes-cena/presentacion.pptx",
-      "mp4": "presentaciones/semana-1/martes-cena/presentacion.mp4"
+      "pptx": "presentaciones/primera-semana/martes/cena/presentacion.pptx",
+      "mp4": "presentaciones/primera-semana/martes/cena/presentacion.mp4"
     },
     "semana-1/miercoles-comida": {
-      "pptx": "presentaciones/semana-1/miercoles-comida/presentacion.pptx",
-      "mp4": "presentaciones/semana-1/miercoles-comida/presentacion.mp4"
+      "pptx": "presentaciones/primera-semana/miercoles/comida/presentacion.pptx",
+      "mp4": "presentaciones/primera-semana/miercoles/comida/presentacion.mp4"
     },
     "semana-1/miercoles-cena": {
-      "pptx": "presentaciones/semana-1/miercoles-cena/presentacion.pptx",
-      "mp4": "presentaciones/semana-1/miercoles-cena/presentacion.mp4"
+      "pptx": "presentaciones/primera-semana/miercoles/cena/presentacion.pptx",
+      "mp4": "presentaciones/primera-semana/miercoles/cena/presentacion.mp4"
     },
     "semana-1/jueves-comida": {
-      "pptx": "presentaciones/semana-1/jueves-comida/presentacion.pptx",
-      "mp4": "presentaciones/semana-1/jueves-comida/presentacion.mp4"
+      "pptx": "presentaciones/primera-semana/jueves/comida/presentacion.pptx",
+      "mp4": "presentaciones/primera-semana/jueves/comida/presentacion.mp4"
     },
     "semana-1/jueves-cena": {
-      "pptx": "presentaciones/semana-1/jueves-cena/presentacion.pptx",
-      "mp4": "presentaciones/semana-1/jueves-cena/presentacion.mp4"
+      "pptx": "presentaciones/primera-semana/jueves/cena/presentacion.pptx",
+      "mp4": "presentaciones/primera-semana/jueves/cena/presentacion.mp4"
     },
     "semana-1/viernes-comida": {
-      "pptx": "presentaciones/semana-1/viernes-comida/presentacion.pptx",
-      "mp4": "presentaciones/semana-1/viernes-comida/presentacion.mp4"
+      "pptx": "presentaciones/primera-semana/viernes/comida/presentacion.pptx",
+      "mp4": "presentaciones/primera-semana/viernes/comida/presentacion.mp4"
     },
     "semana-1/viernes-cena": {
-      "pptx": "presentaciones/semana-1/viernes-cena/presentacion.pptx",
-      "mp4": "presentaciones/semana-1/viernes-cena/presentacion.mp4"
+      "pptx": "presentaciones/primera-semana/viernes/cena/presentacion.pptx",
+      "mp4": "presentaciones/primera-semana/viernes/cena/presentacion.mp4"
     },
     "semana-1/sabado-comida": {
-      "pptx": "presentaciones/semana-1/sabado-comida/presentacion.pptx",
-      "mp4": "presentaciones/semana-1/sabado-comida/presentacion.mp4"
+      "pptx": "presentaciones/primera-semana/sabado/comida/presentacion.pptx",
+      "mp4": "presentaciones/primera-semana/sabado/comida/presentacion.mp4"
     },
     "semana-1/sabado-cena": {
-      "pptx": "presentaciones/semana-1/sabado-cena/presentacion.pptx",
-      "mp4": "presentaciones/semana-1/sabado-cena/presentacion.mp4"
+      "pptx": "presentaciones/primera-semana/sabado/cena/presentacion.pptx",
+      "mp4": "presentaciones/primera-semana/sabado/cena/presentacion.mp4"
     },
     "semana-1/domingo-comida": {
-      "pptx": "presentaciones/semana-1/domingo-comida/presentacion.pptx",
-      "mp4": "presentaciones/semana-1/domingo-comida/presentacion.mp4"
+      "pptx": "presentaciones/primera-semana/domingo/comida/presentacion.pptx",
+      "mp4": "presentaciones/primera-semana/domingo/comida/presentacion.mp4"
     },
     "semana-1/domingo-cena": {
-      "pptx": "presentaciones/semana-1/domingo-cena/presentacion.pptx",
-      "mp4": "presentaciones/semana-1/domingo-cena/presentacion.mp4"
+      "pptx": "presentaciones/primera-semana/domingo/cena/presentacion.pptx",
+      "mp4": "presentaciones/primera-semana/domingo/cena/presentacion.mp4"
     },
     "semana-2/lunes-comida": {
-      "pptx": "presentaciones/semana-2/lunes-comida/presentacion.pptx",
-      "mp4": "presentaciones/semana-2/lunes-comida/presentacion.mp4"
+      "pptx": "presentaciones/segunda-semana/lunes/comida/presentacion.pptx",
+      "mp4": "presentaciones/segunda-semana/lunes/comida/presentacion.mp4"
     },
     "semana-2/lunes-cena": {
-      "pptx": "presentaciones/semana-2/lunes-cena/presentacion.pptx",
-      "mp4": "presentaciones/semana-2/lunes-cena/presentacion.mp4"
+      "pptx": "presentaciones/segunda-semana/lunes/cena/presentacion.pptx",
+      "mp4": "presentaciones/segunda-semana/lunes/cena/presentacion.mp4"
     },
     "semana-2/martes-comida": {
-      "pptx": "presentaciones/semana-2/martes-comida/presentacion.pptx",
-      "mp4": "presentaciones/semana-2/martes-comida/presentacion.mp4"
+      "pptx": "presentaciones/segunda-semana/martes/comida/presentacion.pptx",
+      "mp4": "presentaciones/segunda-semana/martes/comida/presentacion.mp4"
     },
     "semana-2/martes-cena": {
-      "pptx": "presentaciones/semana-2/martes-cena/presentacion.pptx",
-      "mp4": "presentaciones/semana-2/martes-cena/presentacion.mp4"
+      "pptx": "presentaciones/segunda-semana/martes/cena/presentacion.pptx",
+      "mp4": "presentaciones/segunda-semana/martes/cena/presentacion.mp4"
     },
     "semana-2/miercoles-comida": {
-      "pptx": "presentaciones/semana-2/miercoles-comida/presentacion.pptx",
-      "mp4": "presentaciones/semana-2/miercoles-comida/presentacion.mp4"
+      "pptx": "presentaciones/segunda-semana/miercoles/comida/presentacion.pptx",
+      "mp4": "presentaciones/segunda-semana/miercoles/comida/presentacion.mp4"
     },
     "semana-2/miercoles-cena": {
-      "pptx": "presentaciones/semana-2/miercoles-cena/presentacion.pptx",
-      "mp4": "presentaciones/semana-2/miercoles-cena/presentacion.mp4"
+      "pptx": "presentaciones/segunda-semana/miercoles/cena/presentacion.pptx",
+      "mp4": "presentaciones/segunda-semana/miercoles/cena/presentacion.mp4"
     },
     "semana-2/jueves-comida": {
-      "pptx": "presentaciones/semana-2/jueves-comida/presentacion.pptx",
-      "mp4": "presentaciones/semana-2/jueves-comida/presentacion.mp4"
+      "pptx": "presentaciones/segunda-semana/jueves/comida/presentacion.pptx",
+      "mp4": "presentaciones/segunda-semana/jueves/comida/presentacion.mp4"
     },
     "semana-2/jueves-cena": {
-      "pptx": "presentaciones/semana-2/jueves-cena/presentacion.pptx",
-      "mp4": "presentaciones/semana-2/jueves-cena/presentacion.mp4"
+      "pptx": "presentaciones/segunda-semana/jueves/cena/presentacion.pptx",
+      "mp4": "presentaciones/segunda-semana/jueves/cena/presentacion.mp4"
     },
     "semana-2/viernes-comida": {
-      "pptx": "presentaciones/semana-2/viernes-comida/presentacion.pptx",
-      "mp4": "presentaciones/semana-2/viernes-comida/presentacion.mp4"
+      "pptx": "presentaciones/segunda-semana/viernes/comida/presentacion.pptx",
+      "mp4": "presentaciones/segunda-semana/viernes/comida/presentacion.mp4"
     },
     "semana-2/viernes-cena": {
-      "pptx": "presentaciones/semana-2/viernes-cena/presentacion.pptx",
-      "mp4": "presentaciones/semana-2/viernes-cena/presentacion.mp4"
+      "pptx": "presentaciones/segunda-semana/viernes/cena/presentacion.pptx",
+      "mp4": "presentaciones/segunda-semana/viernes/cena/presentacion.mp4"
     },
     "semana-2/sabado-comida": {
-      "pptx": "presentaciones/semana-2/sabado-comida/presentacion.pptx",
-      "mp4": "presentaciones/semana-2/sabado-comida/presentacion.mp4"
+      "pptx": "presentaciones/segunda-semana/sabado/comida/presentacion.pptx",
+      "mp4": "presentaciones/segunda-semana/sabado/comida/presentacion.mp4"
     },
     "semana-2/sabado-cena": {
-      "pptx": "presentaciones/semana-2/sabado-cena/presentacion.pptx",
-      "mp4": "presentaciones/semana-2/sabado-cena/presentacion.mp4"
+      "pptx": "presentaciones/segunda-semana/sabado/cena/presentacion.pptx",
+      "mp4": "presentaciones/segunda-semana/sabado/cena/presentacion.mp4"
     },
     "semana-2/domingo-comida": {
-      "pptx": "presentaciones/semana-2/domingo-comida/presentacion.pptx",
-      "mp4": "presentaciones/semana-2/domingo-comida/presentacion.mp4"
+      "pptx": "presentaciones/segunda-semana/domingo/comida/presentacion.pptx",
+      "mp4": "presentaciones/segunda-semana/domingo/comida/presentacion.mp4"
     },
     "semana-2/domingo-cena": {
-      "pptx": "presentaciones/semana-2/domingo-cena/presentacion.pptx",
-      "mp4": "presentaciones/semana-2/domingo-cena/presentacion.mp4"
+      "pptx": "presentaciones/segunda-semana/domingo/cena/presentacion.pptx",
+      "mp4": "presentaciones/segunda-semana/domingo/cena/presentacion.mp4"
     }
   }
 }

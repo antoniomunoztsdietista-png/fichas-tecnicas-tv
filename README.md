@@ -36,7 +36,7 @@ GitHub Pages gratuito requiere aquí un repositorio público. Los archivos del r
 
 ## Sustituir fichas
 
-Cada carpeta dentro de `presentaciones/semana-1` o `presentaciones/semana-2` contiene `presentacion.pptx` y `presentacion.mp4`. Los 28 vídeos incluidos son ejemplos de dos páginas de 60 segundos generados para probar el reproductor. Los PowerPoint de ejemplo son los mismos que se prepararon para Drive.
+Cada carpeta de toma, por ejemplo `presentaciones/primera-semana/lunes/comida` o `presentaciones/segunda-semana/domingo/cena`, contiene `presentacion.pptx` y `presentacion.mp4`. Los 28 vídeos incluidos son ejemplos de dos páginas de 60 segundos generados para probar el reproductor. Los PowerPoint de ejemplo son los mismos que se prepararon para Drive.
 
 1. Sustituye el `presentacion.pptx` de la toma. En PowerPoint de escritorio, comprueba los tiempos y configura para inicio automático las animaciones o vídeos que requieran clic. Si hacen falta clics para avanzar, graba sus tiempos y revisa el resultado. Incrusta los vídeos que necesites exportar y comprueba su aparición en el MP4.
 2. Usa **Archivo → Exportar → Crear un vídeo → Usar narraciones e intervalos grabados** y guarda `presentacion.mp4` en la misma carpeta. Para empezar, usa 720p. Para ejecutar la exportación desde Windows con PowerPoint instalado, por ejemplo:
