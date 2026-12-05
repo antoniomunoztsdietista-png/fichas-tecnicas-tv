@@ -40,7 +40,9 @@ function choices(id, items, selected, setter) {
 }
 function takeKey(value){ return 'semana-'+week+'/'+day+'-'+value; }
 function render(){
-  $('active').textContent='Menú en GitHub: '+name(config.menuActivo);
+  $('active').textContent='Temporada seleccionada para la TV: '+name(config.menuActivo);
+  $('activate').textContent=season===config.menuActivo?'Temporada activa':'Activar '+name(season);
+  $('activate').disabled=!endpoint||busy||season===config.menuActivo;
   choices('seasons',seasons,season,value=>season=value);
   choices('weeks',[[1,'Primera semana'],[2,'Segunda semana']],week,value=>week=value);
   choices('days',days,day,value=>day=value);
@@ -53,7 +55,7 @@ function render(){
     powerPoint.onclick=()=>downloadFile(powerPoint,source+entry.pptx,'presentacion.pptx');
     const movie=node('button','Descargar vídeo');
     movie.onclick=()=>downloadFile(movie,'../'+entry.mp4,'presentacion.mp4');
-    const edit=node('button','Reemplazar ficha');edit.disabled=!endpoint||busy;
+    const edit=node('button','Reemplazar vídeo');edit.disabled=!endpoint||busy;
     edit.onclick=()=>{
       meal=value;
       $('upload').reset();$('upload-status').textContent='';
@@ -82,23 +84,27 @@ async function write(action,status){
     render();
   }
 }
+$('activate').onclick=()=>{
+  const selected=season;
+  if(!confirm('¿Activar '+name(selected)+' en la televisión?'))return;
+  write(()=>request('/temporada',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({season:selected})}));
+};
 $('cancel').onclick=()=>$('dialog').close();
 $('dialog').addEventListener('cancel',e=>{if(busy)e.preventDefault();});
 $('upload').onsubmit=event=>{
   event.preventDefault();
   const data=new FormData();
   data.set('season',season);data.set('take',takeKey(meal));
-  const files=['mp4','pptx'].map(ext=>[ext,$(ext).files[0]]).filter(([,file])=>file);
-  if(!files.length){$('upload-status').textContent='Selecciona al menos un archivo.';return;}
-  if(files.some(([,file])=>file.size>20*1024*1024)){
-    $('upload-status').textContent='Cada archivo debe ocupar como máximo 20 MB.';return;
-  }
-  for(const [ext,file] of files) data.set(ext,file);
-  $('upload-status').textContent='Subiendo archivos…';
+  const file=$('mp4').files[0];
+  if(!file || !/\.mp4$/i.test(file.name)){$('upload-status').textContent='Selecciona un vídeo MP4.';return;}
+  if(file.size>20*1024*1024){$('upload-status').textContent='El vídeo debe ocupar como máximo 20 MB.';return;}
+  data.set('mp4',file);
+  $('upload-status').textContent='Subiendo vídeo…';
   write(()=>request('/ficha',{method:'POST',body:data}),$('upload-status'));
 };
 refresh().then(()=>{
-  $('connection').textContent=endpoint?'Enlace de edición habilitado.':'Puedes descargar los archivos. Para reemplazarlos falta activar el servicio de publicación.';
+  $('connection').textContent=endpoint?'Enlace de edición habilitado.':'Puedes descargar los archivos. Para reemplazar vídeos o cambiar la temporada, abre el enlace de edición.';
 }).catch(async error=>{
   $('connection').textContent=error.message;
   if(endpoint){endpoint=null;await refresh().catch(()=>{});}

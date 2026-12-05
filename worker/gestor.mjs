@@ -47,14 +47,13 @@ function paths(season,take) {
   const [,week,day,meal]=match;
   return 'presentaciones/'+season+'/'+(week==='1'?'primera-semana':'segunda-semana')+'/'+day+'/'+meal+'/presentacion.';
 }
-async function encoded(file,ext) {
-  if(!(file instanceof File) || !file.size || file.size>MAX || !file.name.toLowerCase().endsWith('.'+ext)){
-    throw new HttpError(400,'Selecciona un archivo '+ext.toUpperCase()+' válido de hasta 20 MB.');
+async function encoded(file) {
+  if(!(file instanceof File) || !file.size || file.size>MAX || !file.name.toLowerCase().endsWith('.mp4')){
+    throw new HttpError(400,'Selecciona un MP4 válido de hasta 20 MB.');
   }
   const bytes=new Uint8Array(await file.arrayBuffer());
-  const good=ext==='pptx'? bytes[0]===80&&bytes[1]===75&&bytes[2]===3&&bytes[3]===4:
-    bytes[4]===102&&bytes[5]===116&&bytes[6]===121&&bytes[7]===112;
-  if(!good)throw new HttpError(400,'El contenido del archivo no corresponde a '+ext.toUpperCase()+'.');
+  const good=bytes[4]===102&&bytes[5]===116&&bytes[6]===121&&bytes[7]===112;
+  if(!good)throw new HttpError(400,'El archivo no contiene un vídeo MP4 válido.');
   if(typeof bytes.toBase64==='function')return bytes.toBase64();
   let binary='';
   for(let i=0;i<bytes.length;i+=32768)binary+=String.fromCharCode(...bytes.subarray(i,i+32768));
@@ -73,25 +72,31 @@ async function handle(request,env){
   if(!env.GITHUB_TOKEN||!env.PANEL_KEY)return response({error:'El servicio de publicación aún no está configurado.'},503);
   if(!matchKey(request.headers.get('X-Panel-Key'),env.PANEL_KEY))return response({error:'El enlace de edición no es válido.'},403);
   if(request.method==='GET'&&pathname==='/estado')return response((await snapshot(env)).config);
-  if(request.method!=='POST'||pathname!=='/ficha')return response({error:'Operación desconocida.'},404);
+  if(request.method!=='POST'||!['/ficha','/temporada'].includes(pathname))return response({error:'Operación desconocida.'},404);
   const length=Number(request.headers.get('Content-Length'));
-  if(!Number.isSafeInteger(length)||length<=0||length>(2*MAX+65536)){
+  if(!Number.isSafeInteger(length)||length<=0||length>(pathname==='/temporada'?2048:MAX+65536)){
     return response({error:'El tamaño de la solicitud supera el límite.'},413);
   }
   const {parent,config}=await snapshot(env);
+  if(pathname==='/temporada'){
+    const {season}=await request.json();
+    if(!SEASONS.has(season)||Object.keys(config.menus?.[season]||{}).length!==28){
+      return response({error:'La temporada no está disponible.'},400);
+    }
+    if(config.menuActivo===season)return response({ok:true});
+    config.menuActivo=season;
+    await save(env,parent,[{path:'config.json',mode:'100644',type:'blob',
+      content:JSON.stringify(config,null,2)+'\n'}],'Activar menú de '+season);
+    return response({ok:true});
+  }
   const files=await request.formData();
   const season=files.get('season'),take=files.get('take');
   const prefix=paths(season,take);
   if(!config.menus?.[season]?.[take])return response({error:'La toma no está configurada.'},400);
-  const entries=[];
-  for(const ext of ['pptx','mp4']){
-    if(!files.has(ext))continue;
-    const content=await encoded(files.get(ext),ext);
-    const blob=await github(env,'/git/blobs','POST',{encoding:'base64',content});
-    entries.push({path:prefix+ext,mode:'100644',type:'blob',sha:blob.sha});
-  }
-  if(!entries.length)return response({error:'Selecciona algún archivo.'},400);
-  await save(env,parent,entries,'Actualizar ficha '+season+' '+take);
+  const content=await encoded(files.get('mp4'));
+  const blob=await github(env,'/git/blobs','POST',{encoding:'base64',content});
+  await save(env,parent,[{path:prefix+'mp4',mode:'100644',type:'blob',sha:blob.sha}],
+    'Actualizar vídeo '+season+' '+take);
   return response({ok:true});
 }
 export default {

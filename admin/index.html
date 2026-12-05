@@ -15,7 +15,7 @@
   <main>
     <p id="connection" role="status">Abriendo el gestor…</p>
     <section aria-labelledby="menu-heading">
-      <h2 id="menu-heading">Temporada</h2><p id="active"></p>
+      <div class="section-header"><div><h2 id="menu-heading">Temporada</h2><p id="active"></p></div><button id="activate" type="button" disabled>Activar temporada</button></div>
       <div id="seasons" class="choices" aria-label="Temporadas"></div>
       <div id="weeks" class="choices" aria-label="Semanas"></div>
       <div id="days" class="choices" aria-label="Días"></div>
@@ -28,10 +28,9 @@
   </main>
   <dialog id="dialog">
     <form method="dialog" id="upload">
-      <h2 id="edit-heading">Reemplazar ficha</h2>
-      <p>Selecciona los archivos que quieres actualizar. Máximo 20 MB por archivo.</p>
+      <h2 id="edit-heading">Reemplazar vídeo</h2>
+      <p>Sube un MP4 de hasta 20 MB. El panel lo guardará con el nombre correcto.</p>
       <label>Vídeo MP4 <input id="mp4" type="file" accept=".mp4,video/mp4"></label>
-      <label>PowerPoint <input id="pptx" type="file" accept=".pptx"></label>
       <div class="actions"><button id="cancel" type="button">Cancelar</button><button type="submit">Publicar cambios</button></div>
       <p id="upload-status" role="status"></p>
     </form>
