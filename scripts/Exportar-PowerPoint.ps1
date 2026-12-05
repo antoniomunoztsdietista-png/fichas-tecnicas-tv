@@ -1,12 +1,14 @@
 param(
     [string]$Ficha,
+    [ValidateSet("invierno","verano")][string]$Menu,
     [ValidateRange(1,3600)][int]$SegundosPorDefecto = 60,
     [switch]$SoloModificados
 )
 $ErrorActionPreference = 'Stop'
 $Root = Split-Path -Parent $PSScriptRoot
 $Config = Get-Content -LiteralPath (Join-Path $Root 'config.json') -Raw | ConvertFrom-Json
-$Entries = @($Config.presentaciones.PSObject.Properties)
+if (!$Menu) { $Menu = $Config.menuActivo }
+$Entries = @($Config.menus.$Menu.PSObject.Properties)
 if ($Ficha) {
     $Entries = @($Entries | Where-Object Name -eq $Ficha)
     if (!$Entries.Count) { throw "Ficha desconocida: $Ficha" }

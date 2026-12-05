@@ -4,7 +4,7 @@ import { readFile, stat, writeFile } from 'node:fs/promises';
 
 const config = JSON.parse(await readFile('config.json', 'utf8'));
 const videos = {};
-for (const { mp4 } of Object.values(config.presentaciones)) {
+for (const { mp4 } of Object.values(config.menus).flatMap(menu => Object.values(menu))) {
   if (!/^presentaciones\/(?:[a-z0-9_-]+\/)+[a-z0-9_-]+\.mp4$/.test(mp4)) {
     throw new Error('Ruta MP4 inválida: ' + mp4);
   }

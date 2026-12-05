@@ -20,6 +20,14 @@
   }
 
   function compile(config) {
+    var entries = config.presentaciones;
+    if (config.menus) {
+      if (config.menuActivo !== 'invierno' && config.menuActivo !== 'verano') {
+        throw new Error('Menú activo inválido');
+      }
+      entries = config.menus[config.menuActivo];
+    }
+    if (!entries || typeof entries !== 'object') throw new Error('Faltan las rutas');
     var anchor = dayNumber(config.fechaReferencia);
     if (config.semanaInicial !== 1 && config.semanaInicial !== 2) throw new Error('Semana inicial inválida');
     if (typeof config.comprobarActualizacionesSegundos !== 'number' ||
@@ -47,9 +55,8 @@
       var day = now.day + (now.minute >= end ? 1 : 0);
       var week = 1 + mod(Math.floor((day - monday) / 7) + config.semanaInicial - 1, 2);
       var key = 'semana-' + week + '/' + DAYS[mod(day + 3, 7)] + '-' + (dinner ? 'cena' : 'comida');
-      return { key: key, date: new Date(day * DAY).toISOString().slice(0,10), entry: config.presentaciones[key] };
+      return { key: key, date: new Date(day * DAY).toISOString().slice(0,10), entry: entries[key] };
     }
-    if (!config.presentaciones || typeof config.presentaciones !== 'object') throw new Error('Faltan las rutas');
     local(new Date());
     return { select: select, interval: config.comprobarActualizacionesSegundos * 1000 };
   }

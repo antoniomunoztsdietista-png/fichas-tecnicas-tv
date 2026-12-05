@@ -34,9 +34,15 @@ El sábado 5 de diciembre de 2026 pertenece a la semana 1. La referencia incluid
 
 GitHub Pages gratuito requiere aquí un repositorio público. Los archivos del repositorio y los vídeos publicados quedan accesibles públicamente. Si las fichas deben ser internas, usa la misma web desde un equipo de la cocina o un servidor de la red local. El flujo publica los MP4 en la web y conserva los PPTX dentro del repositorio. Mantén el sitio publicado por debajo de 1 GB. [GitHub Pages](https://docs.github.com/es/pages/getting-started-with-github-pages/github-pages-limits)
 
+## Cambiar entre Invierno y Verano
+
+Desde el móvil o el ordenador, [edita config.json en GitHub](https://github.com/antoniomunoztsdietista-png/fichas-tecnicas-tv/edit/main/config.json). Cambia al principio el valor de "menuActivo" a "verano" o "invierno". Pulsa **Commit changes** y guarda directamente en main.
+
+Cuando GitHub Pages termine de publicar, la televisión abierta comprobará el menú activo en el siguiente control periódico. Continúan la misma fecha de referencia, el ciclo de dos semanas y el horario de Madrid.
+
 ## Sustituir fichas
 
-Cada carpeta de toma, por ejemplo `presentaciones/primera-semana/lunes/comida` o `presentaciones/segunda-semana/domingo/cena`, contiene `presentacion.pptx` y `presentacion.mp4`. Los 28 vídeos incluidos son ejemplos de dos páginas de 60 segundos generados para probar el reproductor. Los PowerPoint de ejemplo son los mismos que se prepararon para Drive.
+Cada carpeta de toma, por ejemplo `presentaciones/invierno/primera-semana/lunes/comida` o `presentaciones/verano/segunda-semana/domingo/cena`, contiene `presentacion.pptx` y `presentacion.mp4`. Ambos menús arrancan con los mismos 28 ejemplos de dos páginas de 60 segundos generados para probar el reproductor. Los PowerPoint de ejemplo son los mismos que se prepararon para Drive.
 
 1. Sustituye el `presentacion.pptx` de la toma. En PowerPoint de escritorio, comprueba los tiempos y configura para inicio automático las animaciones o vídeos que requieran clic. Si hacen falta clics para avanzar, graba sus tiempos y revisa el resultado. Incrusta los vídeos que necesites exportar y comprueba su aparición en el MP4.
 2. Usa **Archivo → Exportar → Crear un vídeo → Usar narraciones e intervalos grabados** y guarda `presentacion.mp4` en la misma carpeta. Para empezar, usa 720p. Para ejecutar la exportación desde Windows con PowerPoint instalado, por ejemplo:
@@ -58,7 +64,8 @@ Cada carpeta de toma, por ejemplo `presentaciones/primera-semana/lunes/comida` o
 | horario.inicioCena | 07:00 |
 | horario.inicioComidaSiguiente | 14:01 |
 | comprobarActualizacionesSegundos | 60 |
-| presentaciones | Rutas PPTX y MP4 de las 28 tomas |
+| menuActivo | invierno |
+| menus | Rutas PPTX y MP4 de las 28 tomas de cada menú |
 
 La web verifica la toma cada segundo y consulta la configuración y versiones según el intervalo. Si no puede descargar una ficha, muestra un aviso discreto y reintenta. Si falla la red, una pestaña abierta conserva su última programación válida en memoria. Tras recargar necesita conexión para leerla de nuevo. El despliegue admite cambios de rutas MP4 dentro de `presentaciones`, con nombres en minúsculas, guiones, números o subrayados.
 

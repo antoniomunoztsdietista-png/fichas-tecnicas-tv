@@ -75,3 +75,15 @@ test('Valida fechas, semana y horarios imposibles', () => {
   assert.throws(() => compile({ ...config, semanaInicial: 3 }));
   assert.throws(() => compile({ ...config, horario: { inicioCena: '23:00', inicioComidaSiguiente: '07:00' } }));
 });
+
+test('Cambiar de menú mantiene el día, la toma y la semana de destino', () => {
+  const seasonal = require('../config.json');
+  const instant = new Date('2026-12-06T13:01:00Z');
+  const winter = compile({ ...seasonal, menuActivo: 'invierno' }).select(instant);
+  const summer = compile({ ...seasonal, menuActivo: 'verano' }).select(instant);
+  assert.equal(winter.key, summer.key);
+  assert.equal(winter.date, summer.date);
+  assert.equal(winter.entry.mp4, 'presentaciones/invierno/segunda-semana/lunes/comida/presentacion.mp4');
+  assert.equal(summer.entry.mp4, 'presentaciones/verano/segunda-semana/lunes/comida/presentacion.mp4');
+  assert.throws(() => compile({ ...seasonal, menuActivo: 'otro' }));
+});
