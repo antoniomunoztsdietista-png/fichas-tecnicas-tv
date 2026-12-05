@@ -1,4 +1,4 @@
-import {loadImage,makePowerPoint,makeVideo} from './ficha.mjs';
+import {loadImage,makePowerPoint,makeVideo} from './ficha.js';
 const $ = id => document.getElementById(id);
 const days = Object.entries({lunes:'Lunes',martes:'Martes',miercoles:'Miércoles',jueves:'Jueves',viernes:'Viernes',sabado:'Sábado',domingo:'Domingo'});
 const seasons = [['invierno','Invierno'],['verano','Verano']];

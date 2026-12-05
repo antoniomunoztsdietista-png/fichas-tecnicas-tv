@@ -28,6 +28,7 @@ jobs:
           node --test
           node scripts/versiones.mjs
           mkdir _site
+          touch _site/.nojekyll
           cp -r admin _site/
           cp index.html style.css calendario.js reproductor.js config.json versiones.json _site/
           find presentaciones -type f \( -name '*.mp4' -o -name 'presentacion.editor.json' \) -exec cp --parents {} _site/ \;
