@@ -34,17 +34,6 @@ El sábado 5 de diciembre de 2026 pertenece a la semana 1. La referencia incluid
 
 GitHub Pages gratuito requiere aquí un repositorio público. Los archivos del repositorio y los vídeos publicados quedan accesibles públicamente. Si las fichas deben ser internas, usa la misma web desde un equipo de la cocina o un servidor de la red local. El flujo publica los MP4 en la web y conserva los PPTX dentro del repositorio. Mantén el sitio publicado por debajo de 1 GB. [GitHub Pages](https://docs.github.com/es/pages/getting-started-with-github-pages/github-pages-limits)
 
-## Sincronizar desde Drive sin Apps Script
-
-En **Settings → Secrets and variables → Actions**, configura:
-
-- **Variable DRIVE_FOLDER_URL**. Pega el enlace de la carpeta principal de Drive. Si está vacía, se usa Fichas técnicas en TV. Para cambiar de cuenta o carpeta solo cambia esta variable. Debajo de la carpeta principal deben estar Invierno y Verano, con Primera semana y Segunda semana, los días con sus tildes y las subcarpetas Comida y Cena.
-- **Secret DRIVE_API_KEY** si la carpeta se comparte como «Cualquier persona con el enlace». En Google Cloud habilita Google Drive API y crea una clave restringida a esa API. Los archivos que se lean deben ser accesibles y descargables desde el enlace. La clave no se guarda en el código.
-
-Deja un único Word de control por temporada. Usa los nombres exactos «menú activo.docx» y «menú no activo.docx». Si ambos quedan activos, inactivos o duplicados, se conserva la última selección. Mantén en cada toma un solo presentacion.pptx y un solo presentacion.mp4, de hasta 30 MB cada uno. Los cambios se publican en el repositorio público, incluida la copia editable.
-
-En **Actions → Publicar reproductor de cocina → Run workflow**, inicia una primera ejecución para comprobar el acceso. La comprobación programada se intenta cada diez minutos. Una ficha ausente o duplicada conserva su versión publicada. GitHub puede demorar las ejecuciones y desactivar la programación si el repositorio público queda inactivo 60 días.
-
 ## Cambiar entre Invierno y Verano
 
 Desde el móvil o el ordenador, [edita config.json en GitHub](https://github.com/antoniomunoztsdietista-png/fichas-tecnicas-tv/edit/main/config.json). Cambia al principio el valor de "menuActivo" a "verano" o "invierno". Pulsa **Commit changes** y guarda directamente en main.
