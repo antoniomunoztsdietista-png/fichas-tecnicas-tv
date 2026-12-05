@@ -52,7 +52,7 @@ function render(){
     const edit=node('button','Reemplazar vídeo');edit.disabled=!client||busy;
     edit.onclick=()=>{
       meal=value;
-      $('upload').reset();compressedFile=null;$('compress').disabled=true;$('upload-status').textContent='';
+      $('upload').reset();compressedFile=null;$('compress').disabled=false;$('upload-status').textContent='';
       $('edit-heading').textContent=title+' · '+days.find(x=>x[0]===day)[1];
       $('dialog').showModal();
     };
@@ -75,7 +75,6 @@ async function write(action,status){
   } finally {
     busy=false;
     for(const control of $('upload').querySelectorAll('button,input')) control.disabled=false;
-    $('compress').disabled=!$('mp4').files[0]||Boolean(compressedFile);
     render();
   }
 }
@@ -88,11 +87,12 @@ $('cancel').onclick=()=>{
   if(compression)compression.abort();
   else $('dialog').close();
 };
-$('mp4').onchange=()=>{
+function clearCompressedFile(){
   compressedFile=null;
-  $('compress').disabled=!$('mp4').files[0];
   $('upload-status').textContent='';
-};
+}
+$('mp4').addEventListener('input',clearCompressedFile);
+$('mp4').addEventListener('change',clearCompressedFile);
 $('compress').onclick=async()=>{
   if(busy||compression)return;
   const source=$('mp4').files[0];
@@ -119,7 +119,7 @@ $('compress').onclick=async()=>{
   finally{
     compression=null;
     $('mp4').disabled=confirmButton.disabled=false;
-    $('compress').disabled=Boolean(compressedFile);
+    $('compress').disabled=false;
     $('cancel').textContent='Cancelar';
   }
 };
