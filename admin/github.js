@@ -1,7 +1,7 @@
 const root='https://api.github.com';
 const repo='/repos/antoniomunoztsdietista-png/fichas-tecnicas-tv';
-export const MAX_VIDEO_MB=30;
-export const MAX_VIDEO_BYTES=MAX_VIDEO_MB*1024*1024;
+export const MAX_PPTX_MB=30;
+export const MAX_PPTX_BYTES=MAX_PPTX_MB*1024*1024;
 const seasonValid=season=>season==='invierno'||season==='verano';
 const toBase64=bytes=>{
   if(typeof bytes.toBase64==='function')return bytes.toBase64();
@@ -54,15 +54,19 @@ export function github(token){
     async replace(season,take,file){
       const match=/^semana-([12])\/(lunes|martes|miercoles|jueves|viernes|sabado|domingo)-(comida|cena)$/.exec(take);
       if(!seasonValid(season)||!match)throw new Error('La toma no es válida.');
-      if(!file?.size||file.size>MAX_VIDEO_BYTES||!/\.mp4$/i.test(file.name))throw new Error('Selecciona un MP4 válido de hasta '+MAX_VIDEO_MB+' MB.');
+      if(!file?.size||file.size>MAX_PPTX_BYTES||!/\.pptx$/i.test(file.name))throw new Error('Selecciona un PPTX válido de hasta '+MAX_PPTX_MB+' MB.');
       const bytes=new Uint8Array(await file.arrayBuffer());
-      if(bytes[4]!==102||bytes[5]!==116||bytes[6]!==121||bytes[7]!==112)throw new Error('El archivo no contiene un vídeo MP4 válido.');
+      const packageNames=new TextDecoder('latin1').decode(bytes);
+      if(bytes[0]!==80||bytes[1]!==75||bytes[2]!==3||bytes[3]!==4||
+        !packageNames.includes('ppt/presentation.xml')||!packageNames.includes('[Content_Types].xml')){
+        throw new Error('El archivo no contiene una presentación PPTX válida.');
+      }
       const [,week,day,meal]=match;
-      const path='presentaciones/'+season+'/'+(week==='1'?'primera-semana':'segunda-semana')+'/'+day+'/'+meal+'/presentacion.mp4';
+      const path='presentaciones/'+season+'/'+(week==='1'?'primera-semana':'segunda-semana')+'/'+day+'/'+meal+'/presentacion.pptx';
       const [current,tree]=await Promise.all([configuration(),call(repo+'/git/trees/main?recursive=1')]);
-      if(current.config.menus?.[season]?.[take]?.mp4!==path||tree.truncated)throw new Error('No se pudo verificar la carpeta de la toma.');
+      if(current.config.menus?.[season]?.[take]?.pptx!==path||tree.truncated)throw new Error('No se pudo verificar la carpeta de la toma.');
       const sha=tree.tree.find(row=>row.type==='blob'&&row.path===path)?.sha;
-      await save(path,sha,toBase64(bytes),'Actualizar vídeo '+season+' '+take);
+      await save(path,sha,toBase64(bytes),'Actualizar PowerPoint '+season+' '+take);
     }
   };
 }

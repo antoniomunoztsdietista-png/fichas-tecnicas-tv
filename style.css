@@ -1,5 +1,5 @@
 html, body { height: 100%; margin: 0; overflow: hidden; background: #080d15; color: #eef4fa; font-family: Arial, sans-serif; }
-video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; }
+video, #diapositiva { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; }
 #estado { position: absolute; left: 5%; right: 5%; bottom: 5%; margin: 0; text-align: center; font-size: 2.4vmin; text-shadow: 0 1px 5px #000; }
 #iniciar { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: .7em 1.2em; font-size: 3vmin; color: #fff; background: #163855; border: 2px solid #fff; border-radius: .3em; }
 [hidden] { display: none !important; }

@@ -18,6 +18,9 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -28,11 +31,9 @@ jobs:
           touch _site/.nojekyll
           cp -r admin _site/
           cp index.html style.css calendario.js reproductor.js config.json _site/
-          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
-            sudo apt-get update
-            sudo apt-get install -y --no-install-recommends ffmpeg
-          fi
-          python3 scripts/preparar-videos.py _site
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libreoffice-impress poppler-utils webp ffmpeg fonts-liberation
+          python3 scripts/preparar-diapositivas.py _site
           (cd _site && node ../scripts/versiones.mjs)
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

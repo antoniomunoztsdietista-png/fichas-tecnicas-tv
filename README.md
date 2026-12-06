@@ -36,7 +36,9 @@ GitHub Pages gratuito requiere aquí un repositorio público. Los archivos del r
 
 ## Panel web de administración
 
-La página /admin/ muestra ambas temporadas, semanas y días. En cada toma puedes descargar el PowerPoint y el vídeo. El enlace de edición habilita reemplazar el vídeo y activar Invierno o Verano. El nuevo vídeo se guarda como presentacion.mp4. Después, GitHub Pages publica el cambio. El panel admite hasta 30 MB por vídeo. La publicación prepara automáticamente una copia MP4 H.264 con faststart. Para archivos de 20 MB o más, busca reducir el tamaño con un nivel de calidad constante, que puede dar un resultado superior a 20 MB. Descargar vídeo optimizado descarga la copia que usa la TV. El archivo fuente permanece en Git y su historial. El reproductor mantiene la misma dirección.
+En /admin/ elige una temporada, semana, día y toma. Descarga el archivo con **Descargar PowerPoint** o sube una actualización con **Reemplazar PowerPoint** y pulsa **Publicar cambios**. El límite de subida es de 30 MB. GitHub Actions convierte cada diapositiva a WebP y la TV las muestra durante un minuto en bucle.
+
+Las tomas cuyo MP4 se cambió después del PPTX conservan el vídeo publicado hasta que se suba el PowerPoint correspondiente. Los originales se conservan en el repositorio. La conversión de presentaciones es estática y puede sustituir fuentes que no estén disponibles en el servidor.
 
 ### Habilitar la edición
 
@@ -50,18 +52,7 @@ Cuando GitHub Pages termine de publicar, la televisión abierta comprobará el m
 
 ## Sustituir fichas
 
-Cada carpeta de toma, por ejemplo `presentaciones/invierno/primera-semana/lunes/comida` o `presentaciones/verano/segunda-semana/domingo/cena`, contiene `presentacion.pptx` y `presentacion.mp4`. Ambos menús arrancan con los mismos 28 ejemplos de dos páginas de 60 segundos generados para probar el reproductor. Los PowerPoint de ejemplo son los mismos que se prepararon para Drive.
-
-1. Sustituye el `presentacion.pptx` de la toma. En PowerPoint de escritorio, comprueba los tiempos y configura para inicio automático las animaciones o vídeos que requieran clic. Si hacen falta clics para avanzar, graba sus tiempos y revisa el resultado. Incrusta los vídeos que necesites exportar y comprueba su aparición en el MP4.
-2. Usa **Archivo → Exportar → Crear un vídeo → Usar narraciones e intervalos grabados** y guarda `presentacion.mp4` en la misma carpeta. Para empezar, usa 720p. Para ejecutar la exportación desde Windows con PowerPoint instalado, por ejemplo:
-
-   ```powershell
-   powershell -NoProfile -File .\scripts\Exportar-PowerPoint.ps1 -Ficha "semana-1/lunes-cena"
-   ```
-
-   Omite `-Ficha` para exportar las 28. Usa `-SoloModificados` para saltar los MP4 que tengan una fecha de modificación igual o posterior a la del PPTX.
-3. Revisa el vídeo, especialmente las transiciones, los intervalos y los vídeos insertados. Si la TV no admite la codificación del MP4 exportado, conviértelo a H.264 con píxel yuv420p y audio AAC si lo lleva.
-4. Sube el PPTX y el MP4 en el mismo commit a `main`. El despliegue calcula una versión con el contenido de cada vídeo. Tras publicarse, la TV detecta los cambios en la siguiente comprobación disponible, sin cambiar la URL ni el JavaScript. Subir solo el PPTX deja el vídeo anterior: GitHub Pages no ejecuta PowerPoint.
+Cada toma contiene presentacion.pptx y puede tener un MP4 anterior. Para actualizar la ficha, usa el panel y elige **Reemplazar PowerPoint**. Tras el despliegue, la TV detecta los cambios en su siguiente comprobación. Puedes seguir seleccionando Invierno o Verano desde el panel.
 
 ## Ajustes
 

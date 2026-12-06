@@ -1,6 +1,6 @@
-import {github,MAX_VIDEO_BYTES,MAX_VIDEO_MB} from './github.js';
+import {github,MAX_PPTX_BYTES,MAX_PPTX_MB} from './github.js?v=diapositivas-1';
 const $ = id => document.getElementById(id);
-$('video-limit').textContent='Sube un MP4 de hasta '+MAX_VIDEO_MB+' MB. GitHub optimizará automáticamente la copia para la TV.';
+$('pptx-limit').textContent='Sube un PPTX de hasta '+MAX_PPTX_MB+' MB. En la TV se mostrará cada página durante 60 segundos.';
 const days = Object.entries({lunes:'Lunes',martes:'Martes',miercoles:'Miércoles',jueves:'Jueves',viernes:'Viernes',sabado:'Sábado',domingo:'Domingo'});
 const seasons = [['invierno','Invierno'],['verano','Verano']];
 const source = 'https://raw.githubusercontent.com/antoniomunoztsdietista-png/fichas-tecnicas-tv/main/';
@@ -45,16 +45,14 @@ function render(){
     const actions=node('div',''); actions.className='actions';
     const powerPoint=node('button','Descargar PowerPoint');
     powerPoint.onclick=()=>downloadFile(powerPoint,source+entry.pptx,'presentacion.pptx');
-    const movie=node('button','Descargar vídeo optimizado');
-    movie.onclick=()=>downloadFile(movie,'../'+entry.mp4,'presentacion.mp4');
-    const edit=node('button','Reemplazar vídeo');edit.disabled=!client||busy;
+    const edit=node('button','Reemplazar PowerPoint');edit.disabled=!client||busy;
     edit.onclick=()=>{
       meal=value;
       $('upload').reset();$('upload-status').textContent='';
       $('edit-heading').textContent=title+' · '+days.find(x=>x[0]===day)[1];
       $('dialog').showModal();
     };
-    actions.append(powerPoint,movie,edit);article.append(node('h3',title),actions);return article;
+    actions.append(powerPoint,edit);article.append(node('h3',title),actions);return article;
   }));
 }
 function show(message){$('status').textContent=message;$('status').hidden=false;}
@@ -85,10 +83,10 @@ $('cancel').onclick=()=>$('dialog').close();
 $('dialog').addEventListener('cancel',e=>{if(busy)e.preventDefault();});
 $('upload').onsubmit=event=>{
   event.preventDefault();
-  const file=$('mp4').files[0];
-  if(!file || !/\.mp4$/i.test(file.name)){$('upload-status').textContent='Selecciona un vídeo MP4.';return;}
-  if(file.size>MAX_VIDEO_BYTES){$('upload-status').textContent='El vídeo debe ocupar como máximo '+MAX_VIDEO_MB+' MB.';return;}
-  $('upload-status').textContent='Subiendo vídeo…';
+  const file=$('pptx').files[0];
+  if(!file || !/\.pptx$/i.test(file.name)){$('upload-status').textContent='Selecciona un PowerPoint en formato PPTX.';return;}
+  if(file.size>MAX_PPTX_BYTES){$('upload-status').textContent='El PowerPoint debe ocupar como máximo '+MAX_PPTX_MB+' MB.';return;}
+  $('upload-status').textContent='Subiendo PowerPoint…';
   write(()=>client.replace(season,takeKey(meal),file),$('upload-status'));
 };
 $('access').onsubmit=async event=>{
@@ -127,7 +125,7 @@ $('disconnect').onclick=()=>{
   if(config)render();
 };
 refresh().then(()=>{
-  if(!client&&!busy)$('connection').textContent='Introduce tu clave para reemplazar vídeos o cambiar la temporada.';
+  if(!client&&!busy)$('connection').textContent='Introduce tu clave para reemplazar fichas o cambiar la temporada.';
 }).catch(error=>{if(!client&&!busy)$('connection').textContent=error.message;});
 
 async function downloadFile(button,url,filename){
